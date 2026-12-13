@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Адванс Нейлс — главная, версия 2 (черновик)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#2B1020; --soft:#6E5563; --paper:#FFFFFF; --milk:#F7F0F3; --powder:#F2DCE5;
+  --rasp:#891350; --cherry:#4A0B2C; --nude:#E7C2B4; --line:#E9DCE2;
+  --nail:50% 50% 42% 42% / 66% 66% 16% 16%;
+  --arch:999px 999px 18px 18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 Onest,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rasp);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-0.035em;line-height:1.02}
+p{margin:0}
+
+/* header */
+.top{display:flex;align-items:center;gap:14px 36px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.logo span{font-weight:700;font-size:21px;letter-spacing:-0.03em;line-height:.95;color:var(--rasp)}
+.nav{display:flex;gap:28px;flex-wrap:wrap;font-weight:500;font-size:16px}
+.nav a{text-decoration:none}
+.nav a:hover{color:var(--rasp)}
+.phone{font-weight:700;text-decoration:none;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 16px Onest,sans-serif;padding:15px 26px;border-radius:999px;text-decoration:none;border:2px solid var(--rasp);background:var(--rasp);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--cherry);border-color:var(--cherry)}
+.btn.ghost{background:transparent;color:var(--rasp)}
+.btn.ghost:hover{background:var(--powder);color:var(--cherry)}
+.btn.small{padding:10px 18px;font-size:15px}
+
+/* hero */
+.hero{padding:clamp(28px,6vw,72px) 0 0}
+.hero h1{font-size:clamp(44px,7.6vw,104px);max-width:11.5em;color:var(--cherry)}
+.lead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px;margin-top:28px}
+.lead p{max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--soft)}
+.lead .acts{display:flex;gap:12px;flex-wrap:wrap}
+
+.palette{margin-top:clamp(40px,6vw,72px);padding:clamp(28px,4vw,48px) 0 clamp(36px,5vw,64px);background:var(--milk)}
+.palette h2{font-size:clamp(22px,2.2vw,28px);letter-spacing:-0.02em;margin-bottom:28px}
+.tips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px);list-style:none;margin:0;padding:0}
+.tip a{display:flex;flex-direction:column;gap:12px;text-decoration:none}
+.tip .shape{position:relative;aspect-ratio:3/4.4;border-radius:var(--nail);overflow:hidden;background:var(--c);box-shadow:inset 0 -18px 30px rgba(43,16,32,.12);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.tip .shape::after{content:"";position:absolute;left:22%;top:9%;width:16%;height:46%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));transform:rotate(-8deg)}
+.tip.french .shape{background:linear-gradient(180deg,#FFFFFF 0 24%,var(--c) 24%)}
+.tip a:hover .shape{transform:translateY(-8px) rotate(-1.5deg)}
+.tip h3{font-size:clamp(19px,1.7vw,23px);letter-spacing:-0.02em;line-height:1.15;margin-top:6px}
+.tip p{font-size:15px;line-height:1.5;color:var(--soft)}
+.tip .price{font-weight:700;color:var(--rasp);font-size:17px}
+@media (prefers-reduced-motion:no-preference){
+  .tip .shape{animation:paint .9s cubic-bezier(.3,.6,.2,1) both}
+  .tip:nth-child(2) .shape{animation-delay:.12s}
+  .tip:nth-child(3) .shape{animation-delay:.24s}
+  .tip:nth-child(4) .shape{animation-delay:.36s}
+  @keyframes paint{from{clip-path:inset(100% 0 0 0 round 40%)}to{clip-path:inset(0 0 0 0 round 0)}}
+}
+
+/* sections */
+section.s{padding:clamp(64px,9vw,120px) 0}
+.s h2{font-size:clamp(34px,4.6vw,60px);color:var(--cherry);max-width:14em}
+.intro{font-size:19px;color:var(--soft);max-width:36em;margin-top:18px}
+
+/* why */
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
+.arch{border-radius:var(--arch);overflow:hidden;background:var(--powder)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.why .arch{aspect-ratio:4/5;position:sticky;top:24px}
+.facts{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 40px}
+.facts h3{font-size:21px;letter-spacing:-0.02em;line-height:1.2;margin-bottom:8px}
+.facts p{font-size:16px;color:var(--soft)}
+
+/* spotlight */
+.spot{background:var(--cherry);color:#fff}
+.spot h2{color:#fff}
+.spot .intro{color:#E6CDD8}
+.days{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:d;border-top:2px solid rgba(255,255,255,.25)}
+.days li{position:relative;padding:28px 18px 0 0}
+.days li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--nude)}
+.days li:last-child::before{background:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.25)}
+.days b{display:block;font-size:20px;margin-bottom:6px}
+.days span{font-size:15px;line-height:1.5;color:#E6CDD8}
+.deal{display:flex;flex-wrap:wrap;align-items:center;gap:24px 48px;margin-top:56px;padding-top:36px;border-top:1px solid rgba(255,255,255,.18)}
+.deal .sum{font-size:clamp(40px,4.4vw,56px);font-weight:800;letter-spacing:-0.04em;line-height:1}
+.deal .part{color:#E6CDD8;font-size:16px}
+.deal .part b{color:#fff;font-size:20px;display:block}
+.deal .btn{margin-left:auto;background:#fff;color:var(--cherry);border-color:#fff}
+.deal .btn:hover{background:var(--nude);border-color:var(--nude)}
+.who{display:flex;align-items:center;gap:14px;color:#E6CDD8;font-size:15px}
+.who img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+.who b{color:#fff;display:block;font-size:16px}
+
+/* teachers */
+.team{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px);list-style:none;margin:48px 0 0;padding:0}
+.team .arch{aspect-ratio:3/4}
+.team h3{font-size:18px;letter-spacing:-0.015em;line-height:1.2;margin-top:14px}
+.team p{font-size:14px;line-height:1.45;color:var(--soft);margin-top:4px}
+.more{display:inline-block;margin-top:32px;font-weight:700;color:var(--rasp)}
+
+/* reviews */
+.rev{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,6vw,96px);align-items:start}
+.score{font-size:clamp(88px,10vw,140px);font-weight:800;letter-spacing:-0.06em;line-height:.85;color:var(--rasp)}
+.score-note{margin-top:16px;color:var(--soft);font-size:16px;max-width:16em}
+blockquote{margin:0;font-size:clamp(22px,2.4vw,30px);line-height:1.38;letter-spacing:-0.015em;font-weight:500}
+.cite{margin-top:24px;font-size:16px;color:var(--soft)}
+.cite b{color:var(--ink)}
+.rev .links{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+
+/* contacts */
+.visit{background:var(--milk)}
+.cgrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:start;margin-top:40px}
+.addr{font-size:clamp(24px,2.6vw,32px);font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.cdl{display:grid;grid-template-columns:max-content 1fr;gap:12px 28px;margin:28px 0 0;font-size:17px}
+.cdl dt{color:var(--soft)}
+.cdl dd{margin:0;font-weight:500}
+.cdl a{text-decoration:none}
+form{background:#fff;border-radius:28px;padding:clamp(24px,3vw,36px)}
+form h3{font-size:26px;letter-spacing:-0.02em;margin-bottom:6px}
+form p{color:var(--soft);font-size:15px;margin-bottom:18px}
+label{display:block;font-weight:500;font-size:15px;margin:14px 0 6px}
+input{width:100%;font:400 17px Onest,sans-serif;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink)}
+input:focus{outline:none;border-color:var(--rasp)}
+form .btn{width:100%;margin-top:22px}
+.legal{font-size:13px;color:var(--soft);margin-top:12px}
+
+.foot{padding-top:36px;padding-bottom:48px;font-size:14px;color:var(--soft)}
+.foot{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.foot .logo{margin-right:auto}
+.foot a{color:var(--soft)}
+
+@media (max-width:980px){
+  .tips{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why,.rev,.cgrid{grid-template-columns:1fr}
+  .why .arch{position:static;max-width:420px}
+  .days{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:36px}
+  .team{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .nav{order:3;width:100%;gap:18px;font-size:15px}
+  .top .btn{display:none}
+  .facts{grid-template-columns:1fr}
+  .days{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deal .btn{margin-left:0;width:100%}
+}
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="logo" href="#" aria-label="Адванс Нейлс, на главную">
+    <svg aria-hidden="true" width="58" height="38" viewBox="-14 12 128 84"><g fill="#891350" fill-opacity="0.3"><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(-56 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(-28 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(28 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(56 50 90)"/></g><circle cx="50" cy="90" r="4" fill="#891350"/></svg>
+    <span>адванс<br>нейлс</span>
+  </a>
+  <nav class="nav" aria-label="Основное меню">
+    <a href="#courses">Курсы</a><a href="#team">Преподаватели</a><a href="#">Расписание</a><a href="#reviews">Отзывы</a><a href="#visit">Контакты</a>
+  </nav>
+  <a class="phone" href="tel:+79219312553">+7 921 931-25-53</a>
+  <a class="btn small" href="#visit">Записаться</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <h1>Научим делать маникюр, к которому клиентки возвращаются</h1>
+    <div class="lead">
+      <p>Школа маникюра и педикюра в Санкт-Петербурге с 2005 года. В группе до 6 человек, с первого дня работаете на живых моделях, а преподаватель поправляет руку прямо во время процедуры.</p>
+      <div class="acts"><a class="btn" href="#visit">Подобрать курс</a><a class="btn ghost" href="#">Расписание групп</a></div>
+    </div>
+  </div>
+
+  <div class="palette" id="courses">
+    <div class="wrap">
+      <h2>С чего начать</h2>
+      <ul class="tips">
+        <li class="tip" style="--c:#E7C2B4"><a href="#">
+          <div class="shape" aria-hidden="true"></div>
+          <h3>С нуля за 6 дней</h3>
+          <p>«Салонный мастер»: аппаратный и комбинированный маникюр, 12 практик.</p>
+          <span class="price">46 200 ₽</span></a></li>
+        <li class="tip" style="--c:#891350"><a href="#">
+          <div class="shape" aria-hidden="true"></div>
+          <h3>Профессия целиком</h3>
+          <p>«Мастер-универсал»: маникюр, педикюр и наращивание.</p>
+          <span class="price">133 100 ₽</span></a></li>
+        <li class="tip french" style="--c:#F2DCE5"><a href="#">
+          <div class="shape" aria-hidden="true"></div>
+          <h3>Один навык за день</h3>
+          <p>Короткие курсы: пилочный маникюр, покрытие под кутикулу, e-manicure.</p>
+          <span class="price">от 13 200 ₽</span></a></li>
+        <li class="tip" style="--c:#4A0B2C"><a href="#">
+          <div class="shape" aria-hidden="true"></div>
+          <h3>Я уже мастер</h3>
+          <p>Повышение квалификации и переквалификация для мастеров с опытом.</p>
+          <span class="price">от 12 000 ₽</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s">
+  <div class="wrap why">
+    <div class="arch"><img src="../img/c_manicure.jpg" alt="Ученица делает маникюр модели на занятии"></div>
+    <div>
+      <h2>После курса вы сразу можете работать</h2>
+      <p class="intro">Мы учим так, как работают в хорошем салоне: быстро, чисто и с ровным покрытием, которое держится три недели.</p>
+      <ul class="facts">
+        <li><h3>Маленькие группы</h3><p>От 2 до 6 человек. Преподаватель видит каждую ученицу.</p></li>
+        <li><h3>Материалы включены</h3><p>Профессиональная косметика Magnetic, маски, перчатки и фартуки выдаём на занятиях.</p></li>
+        <li><h3>Своё рабочее место</h3><p>Аппарат, фрезы, лампа и вытяжка на каждом столе.</p></li>
+        <li><h3>Документы</h3><p>Диплом школы с образовательной лицензией и международный сертификат Magnetic.</p></li>
+        <li><h3>Стажировка</h3><p>Помогаем с первым местом работы в салонах-партнёрах.</p></li>
+        <li><h3>Две смены</h3><p>Утром с 9:30 до 13:30 или днём с 14:00 до 18:00, каждый день.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="s spot">
+  <div class="wrap">
+    <h2>«Салонный мастер»: от первого занятия до экзамена за 6 дней</h2>
+    <p class="intro">Базовый курс аппаратного и комбинированного маникюра. 100 часов, квалификация «Специалист по маникюру».</p>
+    <ol class="days">
+      <li><b>День 1</b><span>Технология комби-маникюра, 5 форм, покрытие на тренажёре</span></li>
+      <li><b>День 2</b><span>Стемпинг, стразы, френч. Первая модель</span></li>
+      <li><b>День 3</b><span>Комби-маникюр на двух моделях</span></li>
+      <li><b>День 4</b><span>Аппаратный маникюр на двух моделях</span></li>
+      <li><b>День 5</b><span>Покрытие с выравниванием и укрепление</span></li>
+      <li><b>День 6</b><span>Практический экзамен на модели</span></li>
+    </ol>
+    <div class="deal">
+      <div class="sum">46 200 ₽</div>
+      <div class="part">Или в рассрочку<b>5 250 ₽ в месяц, 6 месяцев</b></div>
+      <div class="who"><img src="../img/t_markelova.jpg" alt=""><div><b>Людмила Маркелова</b>ведёт курс, судья конкурсов</div></div>
+      <a class="btn" href="#visit">Записаться на курс</a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="team">
+  <div class="wrap">
+    <h2>Учат мастера с опытом от 10 лет</h2>
+    <p class="intro">Каждый год преподаватели проходят повышение квалификации в Magnetic, Нидерланды. Многие судят профессиональные конкурсы.</p>
+    <ul class="team">
+      <li><div class="arch"><img src="../img/t_klimina.jpg" alt="Светлана Климина"></div><h3>Светлана Климина</h3><p>Заместитель директора, национальный тренер Magnetic</p></li>
+      <li><div class="arch"><img src="../img/t_markelova.jpg" alt="Людмила Маркелова"></div><h3>Людмила Маркелова</h3><p>Инструктор высшей категории</p></li>
+      <li><div class="arch"><img src="../img/t_kurbanova.jpg" alt="Хамис Курбанова"></div><h3>Хамис Курбанова</h3><p>Маникюр, педикюр, дизайн</p></li>
+      <li><div class="arch"><img src="../img/t_pisanova.jpg" alt="Вероника Писанова"></div><h3>Вероника Писанова</h3><p>Инструктор по маникюру</p></li>
+      <li><div class="arch"><img src="../img/t_shapar.jpg" alt="Евгения Шапарь"></div><h3>Евгения Шапарь</h3><p>Инструктор по маникюру</p></li>
+      <li><div class="arch"><img src="../img/t_maslennikova.jpg" alt="Марина Масленникова"></div><h3>Марина Масленникова</h3><p>Маникюр и педикюр</p></li>
+    </ul>
+    <a class="more" href="#">Все преподаватели</a>
+  </div>
+</section>
+
+<section class="s" id="reviews" style="padding-top:0">
+  <div class="wrap rev">
+    <div>
+      <div class="score">5,0</div>
+      <p class="score-note">Оценка на Яндекс Картах по 239 отзывам выпускниц и моделей</p>
+    </div>
+    <div>
+      <blockquote>«Сравнила качество обучения с другой школой — здесь отлично. Учителя любят свою работу, ценят учеников и моделей, обстановка в классе всегда позитивная».</blockquote>
+      <p class="cite"><b>Ольга Ратникова</b>, выпускница</p>
+      <div class="links"><a class="btn ghost small" href="#">Все отзывы</a><a class="btn ghost small" href="#">Видеоотзывы</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="s visit" id="visit">
+  <div class="wrap">
+    <h2>Приходите знакомиться, угостим кофе</h2>
+    <div class="cgrid">
+      <div>
+        <p class="addr">Санкт-Петербург, ул. Красного Курсанта, 2</p>
+        <dl class="cdl">
+          <dt>Метро</dt><dd>Спортивная или Чкаловская</dd>
+          <dt>Телефон</dt><dd><a href="tel:+79219312553">+7 921 931-25-53</a>, также WhatsApp и Telegram</dd>
+          <dt>Почта</dt><dd><a href="mailto:info@advancenails.ru">info@advancenails.ru</a></dd>
+          <dt>Офис</dt><dd>Понедельник–пятница, 9:00–18:00</dd>
+          <dt>Занятия</dt><dd>Каждый день в две смены</dd>
+        </dl>
+      </div>
+      <form onsubmit="return false">
+        <h3>Подберём курс под вас</h3>
+        <p>Оставьте телефон, администратор перезвонит в рабочее время и расскажет о ближайших группах.</p>
+        <label for="n">Имя</label><input id="n" autocomplete="name">
+        <label for="t">Телефон</label><input id="t" type="tel" autocomplete="tel" placeholder="+7">
+        <button class="btn" type="submit">Жду звонка</button>
+        <p class="legal">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap foot">
+  <a class="logo" href="#"><svg aria-hidden="true" width="40" height="26" viewBox="-14 12 128 84"><g fill="#891350" fill-opacity="0.3"><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(-56 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(-28 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(28 50 90)"/><ellipse cx="50" cy="52" rx="12" ry="36" transform="rotate(56 50 90)"/></g><circle cx="50" cy="90" r="4" fill="#891350"/></svg><span>адванс<br>нейлс</span></a>
+  <a href="#">Сведения об образовательной организации</a><a href="#">Оплата и возврат</a><a href="#">Политика конфиденциальности</a>
+</footer>
+</body>
+</html>
